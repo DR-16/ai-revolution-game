@@ -847,8 +847,108 @@ function restart() {
   go('start');
 }
 
+/* ────── STACK MODE (for path screenshots) ────── */
+const DELTAS = {
+  ch1: { A:{humanCapital:3,adaptability:1}, B:{humanCapital:1,adaptability:2}, C:{humanCapital:0,adaptability:0} },
+  ch2: { A1:{humanCapital:2,adaptability:1}, A2:{humanCapital:1,adaptability:3},
+         B1:{humanCapital:0,adaptability:1}, B2:{humanCapital:2,adaptability:3},
+         C1:{humanCapital:2,adaptability:3,safetyNet:1}, C2:{humanCapital:0,adaptability:0} },
+  ch3: { '1':{humanCapital:3,adaptability:3,safetyNet:3}, '2':{humanCapital:3,adaptability:2},
+         '3':{adaptability:1}, '4':{humanCapital:0,adaptability:0} },
+  ch4: { '1':{humanCapital:2,adaptability:1}, '2':{humanCapital:1,adaptability:3,safetyNet:1},
+         '3':{adaptability:0,safetyNet:1}, '4':{humanCapital:-1,adaptability:-1} }
+};
+
+function applyChoice(chapter, choiceId) {
+  state.choices.push({ chapter, choice: choiceId });
+  const d = DELTAS[chapter][choiceId] || {};
+  for (const k in d) state.scoring[k] = (state.scoring[k]||0) + d[k];
+}
+
+function wrapScene(label, html) {
+  return `<div style="margin-bottom:36px"><div style="text-align:center;font-size:11px;color:#5A6377;letter-spacing:3px;margin-bottom:10px;font-weight:bold">━━━━━ ${label} ━━━━━</div>${html}</div>`;
+}
+
+function highlightChoice(sceneHtml, choiceId) {
+  const div = document.createElement('div');
+  div.innerHTML = sceneHtml;
+  div.querySelectorAll('.choice-btn').forEach(btn => {
+    const onclick = btn.getAttribute('onclick') || '';
+    const m = onclick.match(/choose\('[^']+','([^']+)'/) || onclick.match(/finish\('([^']+)'/);
+    if (m && m[1] === choiceId) {
+      btn.style.borderColor = '#06A77D';
+      btn.style.borderWidth = '5px';
+      btn.style.boxShadow = '5px 5px 0 #06A77D';
+      const badge = document.createElement('div');
+      badge.textContent = '✅ YOUR CHOICE';
+      badge.style.cssText = 'display:inline-block;background:#06A77D;color:white;padding:5px 12px;border-radius:14px;font-size:12px;font-weight:bold;margin-top:10px;letter-spacing:1px';
+      btn.appendChild(badge);
+    } else {
+      btn.style.opacity = '0.4';
+    }
+    btn.removeAttribute('onclick');
+    btn.style.cursor = 'default';
+  });
+  return div.innerHTML;
+}
+
+function renderEndingHtml() {
+  const endingKey = determineEnding();
+  const e = ENDINGS[endingKey];
+  const recapRows = state.choices.map(c => {
+    const labels = { ch1:'2026 · Major / Path', ch2:'2029 · First Real Job',
+                     ch3:'2032 · Economic Shock', ch4:'2035 · Final Decision' };
+    return `<tr><td>${labels[c.chapter]}</td><td><b>${c.choice}</b></td></tr>`;
+  }).join('');
+  return `
+    <div class="scene ending">
+      <span class="big-icon">${e.icon}</span>
+      <h2>${e.title}</h2>
+      <div class="ending-tag" style="background:${e.color}">${e.tag}</div>
+      <div class="summary">${e.summary}</div>
+      <div class="econ-callout">${e.econ}</div>
+      <h3 style="margin-top:20px;color:#2D3047">📋 Your Choices Recap</h3>
+      <table class="recap-table">
+        <thead><tr><th>Decision Point</th><th>Your Choice</th></tr></thead>
+        <tbody>${recapRows}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderStacked(choices) {
+  document.querySelector('.progress-bar').style.display = 'none';
+  const [c1, c2, c3, c4] = choices;
+  state.choices = [];
+  state.scoring = { humanCapital:0, adaptability:0, safetyNet:0 };
+  applyChoice('ch1', c1);
+  applyChoice('ch2', c2);
+  applyChoice('ch3', c3);
+  applyChoice('ch4', c4);
+  const html = [
+    wrapScene('OPENING · JUNE 2026', SCENES.start.render()),
+    wrapScene('CHAPTER 1 · CHOOSE YOUR MAJOR', highlightChoice(SCENES.ch1.render(), c1)),
+    wrapScene('KNOWLEDGE CARD 1', SCENES.kc1.render()),
+    wrapScene('CHAPTER 2 · 2029 FIRST JOB', highlightChoice(SCENES['ch2_'+c1].render(), c2)),
+    wrapScene('KNOWLEDGE CARD 2', SCENES.kc2.render()),
+    wrapScene('CHAPTER 3 · 2032 SHOCK', highlightChoice(SCENES.ch3.render(), c3)),
+    wrapScene('KNOWLEDGE CARD 3', SCENES.kc3.render()),
+    wrapScene('CHAPTER 4 · 2035 FINAL', highlightChoice(SCENES.ch4.render(), c4)),
+    wrapScene('▶ ENDING', renderEndingHtml())
+  ].join('');
+  document.getElementById('app').innerHTML = html;
+  // Disable animations in stack mode
+  document.querySelectorAll('.character').forEach(el => el.style.animation = 'none');
+  document.querySelectorAll('.scene, .big-icon').forEach(el => el.style.animation = 'none');
+}
+
 // Boot
-go('start');
+const stackParam = new URLSearchParams(location.search).get('stack');
+if (stackParam) {
+  renderStacked(stackParam.split(','));
+} else {
+  go('start');
+}
 </script>
 </body>
 </html>
