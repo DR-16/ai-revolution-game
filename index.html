@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026: The AI Revolution — A Canadian's Decade of Choices</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Comic Sans MS", "Marker Felt", "Chalkboard SE", system-ui, sans-serif;
+    background: linear-gradient(135deg, #FFE5B4 0%, #B5EAD7 50%, #C7CEEA 100%);
+    min-height: 100vh;
+    color: #2D3047;
+    overflow-x: hidden;
+  }
+
+  .stage {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+    min-height: 100vh;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  header h1 {
+    font-size: 28px;
+    color: #2D3047;
+    text-shadow: 2px 2px 0 #FFD3B6;
+  }
+  header .subtitle {
+    font-size: 14px;
+    color: #5A6377;
+    margin-top: 4px;
+  }
+
+  .progress-bar {
+    height: 14px;
+    background: rgba(255,255,255,0.6);
+    border: 3px solid #2D3047;
+    border-radius: 20px;
+    margin: 12px auto 22px;
+    overflow: hidden;
+    max-width: 420px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FF9AA2, #FFB7B2, #FFDAC1, #B5EAD7, #C7CEEA);
+    width: 0%;
+    transition: width 0.6s ease;
+  }
+
+  .scene {
+    background: white;
+    border: 4px solid #2D3047;
+    border-radius: 28px;
+    padding: 32px 28px;
+    box-shadow: 8px 8px 0 #2D3047;
+    animation: pop 0.5s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes pop {
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .character {
+    font-size: 64px;
+    text-align: center;
+    margin-bottom: 8px;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .year-badge {
+    display: inline-block;
+    background: #FF9AA2;
+    color: white;
+    padding: 6px 18px;
+    border-radius: 20px;
+    border: 3px solid #2D3047;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .narrative {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+    color: #2D3047;
+  }
+  .narrative p { margin-bottom: 12px; }
+  .narrative .quote {
+    background: #FFF3E0;
+    border-left: 5px solid #FF9AA2;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-style: italic;
+    margin: 12px 0;
+  }
+  .narrative .headline {
+    background: #2D3047;
+    color: #FFE066;
+    padding: 14px 18px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    margin: 14px 0;
+    box-shadow: 4px 4px 0 #C7CEEA;
+  }
+
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .choice-btn {
+    background: white;
+    border: 4px solid #2D3047;
+    border-radius: 18px;
+    padding: 16px 20px;
+    font-family: inherit;
+    font-size: 16px;
+    color: #2D3047;
+    cursor: pointer;
+    text-align: left;
+    box-shadow: 4px 4px 0 #2D3047;
+    transition: all 0.15s ease;
+    line-height: 1.5;
+  }
+  .choice-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #2D3047;
+  }
+  .choice-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 #2D3047;
+  }
+  .choice-btn .label {
+    font-weight: bold;
+    font-size: 17px;
+    display: block;
+    margin-bottom: 4px;
+    color: #E76F51;
+  }
+  .choice-btn .thought {
+    color: #5A6377;
+    font-size: 14px;
+    font-style: italic;
+  }
+  .choice-btn[data-color="pink"] { background: #FFE5EC; }
+  .choice-btn[data-color="mint"] { background: #D4F4DD; }
+  .choice-btn[data-color="blue"] { background: #DCE6FF; }
+  .choice-btn[data-color="yellow"] { background: #FFF5BA; }
+
+  .kc {
+    background: #FFF8E1;
+    border: 4px dashed #E76F51;
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: 8px 8px 0 #E76F51;
+  }
+  .kc-header {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .kc-header .icon { font-size: 56px; }
+  .kc-header h2 {
+    color: #E76F51;
+    font-size: 22px;
+    margin-top: 4px;
+  }
+  .kc-header .tag {
+    display: inline-block;
+    background: #E76F51;
+    color: white;
+    padding: 4px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    margin-top: 6px;
+  }
+  .kc-section {
+    background: white;
+    border: 3px solid #2D3047;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 12px 0;
+  }
+  .kc-section h3 {
+    color: #E76F51;
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  .kc-section ul { list-style: none; padding-left: 0; }
+  .kc-section li {
+    padding: 6px 0 6px 28px;
+    position: relative;
+    line-height: 1.5;
+    font-size: 15px;
+  }
+  .kc-section li:before {
+    content: "📌";
+    position: absolute;
+    left: 0;
+  }
+  .kc-section.think li:before { content: "💭"; }
+  .kc-section .stat {
+    background: #2D3047;
+    color: #FFE066;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  .next-btn {
+    display: block;
+    width: 100%;
+    background: #2D3047;
+    color: #FFE066;
+    border: none;
+    border-radius: 16px;
+    padding: 16px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 16px;
+    box-shadow: 4px 4px 0 #E76F51;
+    transition: all 0.15s ease;
+  }
+  .next-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #E76F51;
+  }
+
+  /* Ending screens */
+  .ending {
+    text-align: center;
+  }
+  .ending .big-icon {
+    font-size: 96px;
+    margin-bottom: 8px;
+    display: block;
+    animation: spin-in 1s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes spin-in {
+    0% { transform: rotate(-180deg) scale(0); }
+    100% { transform: rotate(0) scale(1); }
+  }
+  .ending h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+  .ending .ending-tag {
+    display: inline-block;
+    padding: 4px 16px;
+    border-radius: 16px;
+    color: white;
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  .ending .summary {
+    text-align: left;
+    background: #F4F1ED;
+    border-radius: 14px;
+    padding: 18px;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 16px 0;
+  }
+  .ending .econ-callout {
+    background: #2D3047;
+    color: white;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 14px 0;
+    font-size: 15px;
+    text-align: left;
+  }
+  .ending .econ-callout strong { color: #FFE066; }
+
+  .recap-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 3px solid #2D3047;
+  }
+  .recap-table th, .recap-table td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    font-size: 13px;
+  }
+  .recap-table th { background: #2D3047; color: white; }
+
+  .restart-btn {
+    background: #FF9AA2;
+    color: white;
+    border: 4px solid #2D3047;
+    border-radius: 20px;
+    padding: 14px 28px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 16px 8px;
+    box-shadow: 4px 4px 0 #2D3047;
+  }
+  .restart-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #2D3047; }
+
+  footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #5A6377;
+    font-size: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .scene, .kc { padding: 20px 16px; border-radius: 20px; }
+    header h1 { font-size: 22px; }
+    .narrative { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <header>
+    <h1>🤖 2026: The AI Revolution 🍁</h1>
+    <div class="subtitle">A Canadian's Decade of Choices · An Economics Simulation · by Daniel R</div>
+  </header>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div id="app"></div>
+  <footer>Econ 12 Final Project · Learn AI's economic impact through play · About 14 minutes</footer>
+</div>
+
+<script>
+const state = {
+  choices: [],
+  scoring: {
+    humanCapital: 0,
+    adaptability: 0,
+    safetyNet: 0,
+  }
+};
+
+const SCENES = {
+  /* ─────────────────────── OPENING ─────────────────────── */
+  start: {
+    progress: 0,
+    render() {
+      return `
+        <div class="scene">
+          <div class="character">🎓</div>
+          <div style="text-align:center"><span class="year-badge">June 2026 · Vancouver</span></div>
+          <div class="narrative">
+            <p>You just got your high school diploma. It's raining outside — classic BC weather.</p>
+            <div class="headline">📺 BREAKING NEWS<br>Statistics Canada: AI adoption in Canadian businesses jumps from 3% to 12%</div>
+            <p>Finance &amp; insurance: 30%+ AI adoption. Food services: just 1.5%. Each AI-related job generates an average of <b>$195,000/year</b> in economic value.</p>
+            <div class="quote">Your mom calls from the living room: "So, kiddo... what's the plan for the future?"</div>
+            <p><b>Your next 4 choices will decide whether you end up an AI Revolution winner, a survivor, or someone left behind by the times.</b></p>
+          </div>
+          <button class="next-btn" onclick="go('ch1')">🚀 Begin My Life</button>
+        </div>
+      `;
+    }
+  },
+
+  /* ─────────────────────── CHAPTER 1 ─────────────────────── */
+  ch1: {
+    progress: 15,
+    render() {
+      return `
+        <div class="scene">
+          <div class="character">🤔</div>
+          <div style="text-align:center"><span class="year-badge">Chapter 1 · 2026 — Invest Your Human Capital</span></div>
+          <div class="narrative">
+            <p>What do you do for the next 4 years? This is the first real economic decision of your life — what kind of <b>human capital</b> are you going to invest in?</p>
+          </div>
+          <div class="choices">
+            <button class="choice-btn" data-color="blue" onclick="choose('ch1','A','kc1',{humanCapital:3,adaptability:1})">
+              <span class="label">A. UBC — Computer Science, specializing in AI / Machine Learning</span>
+              <span class="thought">"Tuition is $40k+ over 4 years, but I believe I can ride the wave."</span>
+            </button>
+            <button class="choice-btn" data-color="pink" onclick="choose('ch1','B','kc1',{humanCapital:1,adaptability:2})">
+              <span class="label">B. SFU — English Literature / Creative Writing</span>
+              <span class="thought">"AI can't write stories that actually move people, right? That's my strength."</span>
+            </button>
+            <button class="choice-btn" data-color="mint" onclick="choose('ch1','C','kc1',{humanCapital:0,adaptability:0})">
+              <span class="label">C. Skip university — Uber Eats + freelance gigs</span>
+              <span class="thought">"Real money now beats 4 years of debt. AI can even write essays for me."</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+  },
+
+  /* ─────────────────────── KNOWLEDGE CARD 1 ─────────────────────── */
+  kc1: {
+    progress: 28,
+    render() {
+      return `
+        <div class="kc">
+          <div class="kc-header">
+            <div class="icon">💡</div>
+            <h2>Knowledge Card 1</h2>
+            <span class="tag">Human Capital</span>
+          </div>
+          <div class="kc-section">
+            <h3>📚 Econ Concept</h3>
+            <p style="line-height:1.6;font-size:15px">
+              <b>Human Capital</b> = the <b>skills and knowledge</b> a person accumulates through education,
+              training, and experience. It determines your future <b>productivity</b> and <b>wages</b>.
+            </p>
+          </div>
+          <div class="kc-section">
+            <h3>📊 Real data behind your choice</h3>
+            <ul>
+              <li>2025 Canadian AI adoption rate: <span class="stat">12%</span> (only 3% four years ago — a 4x jump)</li>
+              <li>Finance &amp; insurance AI adoption: <span class="stat">30%+</span> · Food services: <span class="stat">1.5%</span></li>
+              <li>Each AI-related job generates an average of <span class="stat">$195,000/yr</span> in economic value (Vector Institute, 2025)</li>
+              <li>BDC: SMEs using AI are <b>24% more productive</b> than those that don't</li>
+            </ul>
+          </div>
+          <div class="kc-section think">
+            <h3>🧠 Think about it</h3>
+            <ul>
+              <li>What kind of human capital are you investing in?</li>
+              <li>Skills AI <b>can</b> replace — or skills AI <b>struggles</b> to replace?</li>
+              <li>What's your "opportunity cost" — what path did you give up?</li>
+            </ul>
+          </div>
+          <button class="next-btn" onclick="go(nextCh2())">Next → 2029 · First Real Job</button>
+        </div>
+      `;
+    }
+  },
+
+  /* ─────────────────────── CHAPTER 2 · A PATH ─────────────────────── */
+  ch2_A: {
+    progress: 42,
+    render() {
+      return `
+        <div class="scene">
+          <div class="character">💻</div>
+          <div style="text-align:center"><span class="year-badge">Chapter 2 · 2029 · Age 21</span></div>
+          <div class="narrative">
+            <p>Summer before senior year. Your AI modelling course project catches the eye of a Toronto fintech firm.</p>
+            <p>They want to offer you a full-time job: <b>$95,000/yr</b> as an AI Risk Modelling Engineer.</p>
+            <div class="quote">"Skip the master's. Just come straight to us after graduation." — the HR call.</div>
+            <p>But you've also been talking with two classmates about starting your own company — an AI learning tool for high schoolers.</p>
+          </div>
+          <div class="choices">
+            <button class="choice-btn" data-color="blue" onclick="choose('ch2','A1','kc2',{humanCapital:2,adaptability:1})">
+              <span class="label">A1. Take the fintech offer — the safe path</span>
+              <span class="thought">"$95k starting salary. This is the AI gold-rush phase in a 30% adoption industry."</span>
+            </button>
+            <button class="choice-btn" data-color="yellow" onclick="choose('ch2','A2','kc2',{humanCapital:1,adaptability:3})">
+              <span class="label">A2. Decline the offer — build your AI ed-tech startup</span>
+              <span class="thought">"I want to build my own thing. Even if it fails, I'll learn."</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+  },
+
+  /* ─────────────────────── CHAPTER 2 · B PATH ─────────────────────── */
+  ch2_B: {
+    progress: 42,
+    render() {
+      return `
+        <div class="scene">
+          <div class="character">📝</div>
+          <div style="text-align:center"><span class="year-badge">Chapter 2 · 2029 · Age 21</span></div>
+          <div class="narrative">
+            <p>You graduate from SFU with your English degree. Reality hits hard —</p>
+            <div class="headline">📰 80% of traditional editing, copywriting,<br>and junior journalism jobs replaced by ChatGPT-7</div>
+            <p>Publishers aren't hiring humans anymore. You have two paths:</p>
+          </div>
+          <div class="choices">
+            <button class="choice-btn" data-color="pink" onclick="choose('ch2','B1','kc2',{humanCapital:0,adaptability:1})">
+              <span class="label">B1. Take the $42k "AI Content Reviewer" job at a publishing house</span>
+              <span class="thought">"My job is editing what the AI wrote. Boring, but stable."</span>
+            </button>
+            <button class="choice-btn" data-color="mint" onclick="choose('ch2','B2','kc2',{humanCapital:2,adaptability:3})">
+              <span class="label">B2. Self-teach prompt engineering + data analytics</span>
+              <span class="thought">"I can't learn to code from scratch, but I can learn to work WITH AI."</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+  },
+
+  /* ─────────────────────── CHAPTER 2 · C PATH ─────────────────────── */
+  ch2_C: {
+    progress: 42,
+    render() {
+      return `
+        <div class="scene">
+          <div class="character">🛵</div>
+          <div style="text-align:center"><span class="year-badge">Chapter 2 · 2029 · Age 21</span></div>
+          <div class="narrative">
+            <p>For 3 years you've survived on Uber Eats + shooting TikToks for small businesses. About $2,800/month.</p>
+            <div class="headline">🚨 Uber announces:<br>Autonomous delivery pilot launches in Vancouver</div>
+            <p>Your daily orders drop <b>40%</b> in two weeks. This is what economists call <b>technological unemployment</b>.</p>
+          </div>
+          <div class="choices">
+            <button class="choice-btn" data-color="mint" onclick="choose('ch2','C1','kc2',{humanCapital:2,adaptability:3,safetyNet:1})">
+              <span class="label">C1. Apply for the gov't retraining program — become a healthcare aide</span>
+              <span class="thought">"Healthcare is harder for AI to replace. 2 years tuition-free."</span>
+            </button>
+            <button class="choice-btn" data-color="yellow" onclick="choose('ch2','C2','kc2',{humanCapital:0,adaptability:0})">
+              <span class="label">C2. Keep grinding — bet autonomous rollout will be slow</span>
+              <span class="thought">"Government school is too slow. I need money RIGHT NOW."</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+  },
+
+  /* ─────────────────────── KNOWLEDGE CARD 2 ─────────────────────── */
+  kc2: {
+    progress: 55,
+    render() {
+      return `
+        <div class="kc">
+          <div class="kc-header">
+            <div class="icon">📉</div>
+            <h2>Knowledge Card 2</h2>
+            <span class="tag">Structural Unemployment + Wage Polarization</span>
+          </div>
+          <div class="kc-section">
+            <h3>📚 Econ Concepts</h3>
+            <ul>
+              <li><b>Structural Unemployment</b> = when workers' skills no longer match what the market needs, due to technological change</li>
+              <li><b>Wage Polarization</b> = high-skill wages ↑, low/mid-skill wages ↓ or jobs vanish entirely</li>
+              <li><b>Labour Market Shift</b> = AI pushes demand from "repetitive tasks" toward "creative + supervisory tasks"</li>
+            </ul>
+          </div>
+          <div class="kc-section">
+            <h3>📊 The data behind what you just experienced</h3>
+            <ul>
+              <li>WEF Future of Jobs 2025: AI eliminates <span class="stat">92M</span> jobs globally, creates <span class="stat">170M</span> — net +78M</li>
+              <li>Brookfield Institute: <span class="stat">42%</span> of Canadian jobs are at high automation risk</li>
+              <li>Conference Board of Canada: <span class="stat">57.4%</span> of Canadian jobs classified as highly AI-exposed (2024)</li>
+              <li>Winners cluster in: Finance, Healthcare AI, Tech / Losers cluster in: Junior white-collar, admin, food service</li>
+            </ul>
+          </div>
+          <div class="kc-section think">
+            <h3>🧠 Think about it</h3>
+            <ul>
+              <li>Which side of the scale are you being pushed onto?</li>
+              <li>Is AI <b>substituting</b> for your labour — or <b>complementing</b> it?</li>
+              <li>This is why the PPC shifts outward overall, but NOT everyone benefits.</li>
+            </ul>
+          </div>
+          <button class="next-btn" onclick="go('ch3')">Next → 2032 · Economic Shock</button>
+        </div>
+      `;
+    }
+  },
+
+  /* ─────────────────────── CHAPTER 3 · ALL-PLAYER EVENT ─────────────────────── */
+  ch3: {
+    progress: 68,
+    render() {
+      return `
+        <div class="scene">
+          <div class="character">😨</div>
+          <div style="text-align:center"><span class="year-badge">Chapter 3 · 2032 · Age 24</span></div>
+          <div class="narrative">
+            <div class="headline">📰 Canadian Youth Unemployment hits 18%<br>Highest since the pandemic</div>
+            <p>One in three of your friends is out of work. r/canada is full of "AI took my job" posts every day.</p>
+            <p>The federal government announces an emergency package. You have to choose:</p>
+          </div>
+          <div class="choices">
+            <button class="choice-btn" data-color="mint" onclick="choose('ch3','1','kc3',{humanCapital:3,adaptability:3,safetyNet:3})">
+              <span class="label">① Apply for the "AI Transition Subsidy"</span>
+              <span class="thought">2 years of free retraining + $1,400/month — but no income during the program.</span>
+            </button>
+            <button class="choice-btn" data-color="blue" onclick="choose('ch3','2','kc3',{humanCapital:3,adaptability:2})">
+              <span class="label">② Self-fund new skills (AI Ops / Medical AI)</span>
+              <span class="thought">Burns through $20k of savings, but it's on your terms — no government strings.</span>
+            </button>
+            <button class="choice-btn" data-color="yellow" onclick="choose('ch3','3','kc3',{adaptability:1})">
+              <span class="label">③ Join the protests — push to tax AI companies</span>
+              <span class="thought">Systemic change is the real answer. But it doesn't help my rent next month.</span>
+            </button>
+            <button class="choice-btn" data-color="pink" onclick="choose('ch3','4','kc3',{humanCapital:0,adaptability:0})">
+              <span class="label">④ Do nothing — ride it out</span>
+              <span class="thought">"Maybe this storm will just pass...?"</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+  },
+
+  /* ─────────────────────── KNOWLEDGE CARD 3 ─────────────────────── */
+  kc3: {
+    progress: 80,
+    render() {
+      return `
+        <div class="kc">
+          <div class="kc-header">
+            <div class="icon">⚖️</div>
+            <h2>Knowledge Card 3</h2>
+            <span class="tag">Market Failure + Government Intervention</span>
+          </div>
+          <div class="kc-section">
+            <h3>📚 Econ Concepts</h3>
+            <ul>
+              <li><b>Market Failure</b> = when the free market allocates resources inefficiently</li>
+              <li><b>Negative Externality</b> = private gain ≠ social cost</li>
+              <li><b>Gov't intervention tools</b> = retraining subsidies, EI reform, AI corporate tax, minimum wage adjustment</li>
+            </ul>
+          </div>
+          <div class="kc-section">
+            <h3>📊 How reality is unfolding</h3>
+            <ul>
+              <li>✅ <b>Private benefits</b>: AI shareholders, high-skill engineers → $298B GDP boost</li>
+              <li>❌ <b>Social costs</b>: rising unemployment, inequality, 18% youth joblessness → borne by all of society</li>
+              <li>Economists call this <b>"market failure with a distributional problem"</b></li>
+              <li>Pure markets let winners take everything; losers get no compensation → risk of a permanent underclass</li>
+            </ul>
+          </div>
+          <div class="kc-section think">
+            <h3>🧠 Think about it</h3>
+            <ul>
+              <li>Should government step in? How far is "fair"?</li>
+              <li>Is "retraining" just pushing responsibility back onto individuals?</li>
+              <li>If no one intervenes — what does society look like in 10 years? (Hint: you'll see it next chapter.)</li>
+            </ul>
+          </div>
+          <button class="next-btn" onclick="go('ch4')">Next → 2035 · Final Decision</button>
+        </div>
+      `;
+    }
+  },
+
+  /* ─────────────────────── CHAPTER 4 · FINAL ─────────────────────── */
+  ch4: {
+    progress: 90,
+    render() {
+      return `
+        <div class="scene">
+          <div class="character">🌅</div>
+          <div style="text-align:center"><span class="year-badge">Chapter 4 · 2035 · Age 27</span></div>
+          <div class="narrative">
+            <p>Ten years have passed. AI is everywhere — your doctor uses AI to diagnose, your coffee is made by a machine, the news you read is AI-written.</p>
+            <p>Canada's GDP has gained <b>$298 billion</b> from AI. But wealth distribution has never been more unequal.</p>
+            <p>You stand at the next crossroads. One last decision:</p>
+          </div>
+          <div class="choices">
+            <button class="choice-btn" data-color="blue" onclick="finish('1',{humanCapital:2,adaptability:1})">
+              <span class="label">① Use your 10 years — launch a business / climb to management</span>
+              <span class="thought">"I've earned this. I'm taking what's mine."</span>
+            </button>
+            <button class="choice-btn" data-color="mint" onclick="finish('2',{humanCapital:1,adaptability:3,safetyNet:1})">
+              <span class="label">② Pivot into an "AI + human skill" hybrid role</span>
+              <span class="thought">"Do what AI can't: judgment, care, creativity."</span>
+            </button>
+            <button class="choice-btn" data-color="yellow" onclick="finish('3',{adaptability:0,safetyNet:1})">
+              <span class="label">③ Settle in — gig work + government benefits</span>
+              <span class="thought">"Being alive is enough."</span>
+            </button>
+            <button class="choice-btn" data-color="pink" onclick="finish('4',{humanCapital:-1,adaptability:-1})">
+              <span class="label">④ Drop out of the mainstream labour market entirely</span>
+              <span class="thought">"I'm not playing this game anymore."</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+  }
+};
+
+/* ─────────────────────── ENDINGS ─────────────────────── */
+const ENDINGS = {
+  winner: {
+    icon: '🏆',
+    title: 'Ending · The AI Revolution Winner',
+    color: '#F4A261',
+    tag: '🥇 Best Ending · Strong Gains',
+    summary: 'You\'re now CTO of a Toronto AI fintech firm, salary $400,000.<br>Your IPO landed you on the Vector Institute\'s "Next Generation of Canadian AI Leaders" list.<br>You\'re part of the top 10% capturing the $298B GDP boost.',
+    econ: '<strong>Econ takeaway:</strong> You captured the AI revolution\'s "productivity dividend." Your human capital matched perfectly with new market demand, so most of the PPC\'s outward shift was absorbed by people like you — which is exactly <b>why inequality widens</b>.'
+  },
+  transformed: {
+    icon: '🌱',
+    title: 'Ending · The Successful Pivot',
+    color: '#06A77D',
+    tag: '🥈 Policy intervention saved you',
+    summary: 'You\'re now a Medical AI Coordinator at BC Children\'s Hospital, salary $85,000.<br>AI handles the diagnostics — you handle the human conversations and judgement calls.<br>Living proof: human skills + AI tools = sustainable career.',
+    econ: '<strong>Econ takeaway:</strong> Your success wasn\'t just personal hustle — it was <b>government retraining + your adaptability</b> working together. This is exactly the "human capital reinvestment" that the Bank of Canada report talks about, and proof that market failures need to be corrected.'
+  },
+  surviving: {
+    icon: '🚶',
+    title: 'Ending · Just Barely Hanging On',
+    color: '#5A6377',
+    tag: '🥉 Lower-middle of the polarized wage curve',
+    summary: 'You\'re 27. Part-time at a coffee shop + freelance editing for small businesses.<br>Annual income: $39,000. Lower Mainland living wage is $26/hr, but you make $19/hr.<br>You survived, but your quality of life is sliding down.',
+    econ: '<strong>Econ takeaway:</strong> You\'re a direct case study in <b>wage polarization</b>. High-skill wages rose, rent rose with them, and you got squeezed between. Vancouver housing costs are 12x your salary — that\'s the price of leaving the market failure uncorrected.'
+  },
+  displaced: {
+    icon: '😞',
+    title: 'Ending · Structurally Unemployed',
+    color: '#E63946',
+    tag: '⚠️ Warning Ending',
+    summary: 'Your skills are obsolete. You\'ve been on EI for 8 months.<br>You\'re in the Conference Board of Canada\'s "57.4% highly AI-exposed jobs" statistic.<br>It\'s not that you didn\'t try — <b>the world changed the rules</b>, and no one told you in advance.',
+    econ: '<strong>Econ takeaway:</strong> Textbook <b>structural unemployment</b>. This isn\'t cyclical — it won\'t disappear when "the economy recovers." It requires proactive human capital reinvestment. If government acts too late, your situation multiplies.'
+  },
+  underclass: {
+    icon: '💀',
+    title: 'Ending · The Permanent Underclass',
+    color: '#212529',
+    tag: '🚨 Worst Ending · The warning from my project conclusion',
+    summary: 'You\'ve completely fallen out of the mainstream labour market.<br>You and millions of others discarded by AI now live in low-rent units in Surrey, on CERB-style welfare.<br>The government debates "Universal Basic Income" every year, but no bill ever passes.',
+    econ: '<strong>This is exactly the warning from my project conclusion: "a permanent underclass of AI-displaced workers."</strong><br>When market failure isn\'t corrected by policy, distributional problems harden into class divisions. This is why economists say: <b>AI creates enough opportunity in Canada — but ONLY if we act deliberately and quickly.</b>'
+  }
+};
+
+/* ─────────────────────── ENGINE ─────────────────────── */
+function go(sceneKey) {
+  const scene = SCENES[sceneKey];
+  document.getElementById('app').innerHTML = scene.render();
+  document.getElementById('progressFill').style.width = scene.progress + '%';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function choose(chapter, choiceId, nextScene, deltas) {
+  state.choices.push({ chapter, choice: choiceId });
+  for (const key in deltas) state.scoring[key] += deltas[key];
+  go(nextScene);
+}
+
+function nextCh2() {
+  const path = state.choices[0].choice; // 'A', 'B', or 'C'
+  return 'ch2_' + path;
+}
+
+function finish(finalChoice, deltas) {
+  state.choices.push({ chapter: 'ch4', choice: finalChoice });
+  for (const key in deltas) state.scoring[key] += deltas[key];
+  showEnding();
+}
+
+function determineEnding() {
+  const s = state.scoring;
+  const total = s.humanCapital + s.adaptability + s.safetyNet;
+
+  // Final choice override for extreme cases
+  const finalChoice = state.choices[state.choices.length - 1].choice;
+  if (finalChoice === '4' && total < 8) return 'underclass';
+  if (finalChoice === '4') return 'displaced';
+  if (finalChoice === '3' && s.adaptability < 4) return 'surviving';
+
+  // Score-based mapping
+  if (total >= 14 && s.humanCapital >= 6) return 'winner';
+  if (s.adaptability >= 6 && s.safetyNet >= 1) return 'transformed';
+  if (total >= 8) return 'surviving';
+  if (total >= 4) return 'displaced';
+  return 'underclass';
+}
+
+function showEnding() {
+  const endingKey = determineEnding();
+  const e = ENDINGS[endingKey];
+
+  document.getElementById('progressFill').style.width = '100%';
+
+  const recapRows = state.choices.map(c => {
+    const labels = {
+      ch1: '2026 · Major / Path',
+      ch2: '2029 · First Real Job',
+      ch3: '2032 · Economic Shock',
+      ch4: '2035 · Final Decision'
+    };
+    return `<tr><td>${labels[c.chapter]}</td><td><b>${c.choice}</b></td></tr>`;
+  }).join('');
+
+  document.getElementById('app').innerHTML = `
+    <div class="scene ending">
+      <span class="big-icon">${e.icon}</span>
+      <h2>${e.title}</h2>
+      <div class="ending-tag" style="background:${e.color}">${e.tag}</div>
+      <div class="summary">${e.summary}</div>
+      <div class="econ-callout">${e.econ}</div>
+
+      <h3 style="margin-top:20px;color:#2D3047">📋 Your Choices Recap</h3>
+      <table class="recap-table">
+        <thead><tr><th>Decision Point</th><th>Your Choice</th></tr></thead>
+        <tbody>${recapRows}</tbody>
+      </table>
+
+      <h3 style="margin-top:24px;color:#2D3047">🎯 Back to the Essential Question</h3>
+      <div class="summary">
+        <i>"Are the new economic opportunities created by AI in Canada enough to compensate for the number of jobs it replaces?"</i><br><br>
+        <b>Answer: Yes — but ONLY if Canada (and you) act deliberately and quickly.</b><br><br>
+        At the macro level, the opportunities AI creates (>$298B GDP, +78M net global jobs) exceed the jobs it eliminates.<br>
+        But without policy intervention, those gains are <b>distributed extremely unevenly</b> — as you just experienced firsthand.
+      </div>
+
+      <button class="restart-btn" onclick="restart()">🔄 Play Again</button>
+      <button class="restart-btn" onclick="showAllEndings()" style="background:#C7CEEA">📖 See All Endings</button>
+    </div>
+  `;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showAllEndings() {
+  const cards = Object.entries(ENDINGS).map(([key, e]) => `
+    <div style="background:white;border:3px solid #2D3047;border-radius:16px;padding:16px;margin:12px 0;box-shadow:4px 4px 0 ${e.color}">
+      <div style="font-size:48px;text-align:center">${e.icon}</div>
+      <h3 style="text-align:center;margin:8px 0">${e.title}</h3>
+      <div style="text-align:center"><span class="ending-tag" style="background:${e.color}">${e.tag}</span></div>
+      <p style="margin-top:10px;font-size:14px;line-height:1.6">${e.summary}</p>
+    </div>
+  `).join('');
+
+  document.getElementById('app').innerHTML = `
+    <div class="scene">
+      <h2 style="text-align:center;margin-bottom:12px">📖 All 5 Possible Endings</h2>
+      <p style="text-align:center;color:#5A6377;margin-bottom:20px">Each ending is an economic concept made tangible</p>
+      ${cards}
+      <button class="restart-btn" onclick="restart()" style="width:100%">🔄 Start Over</button>
+    </div>
+  `;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restart() {
+  state.choices = [];
+  state.scoring = { humanCapital: 0, adaptability: 0, safetyNet: 0 };
+  go('start');
+}
+
+// Boot
+go('start');
+</script>
+</body>
+</html>
